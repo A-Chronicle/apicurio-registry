@@ -56,10 +56,12 @@ export const PromptTemplateTestPanel: FunctionComponent<PromptTemplateTestPanelP
 
     useEffect(() => {
         setValues(prev => {
-            const next = { ...prev };
+            const next: Record<string, any> = {};
             variablesList.forEach(({ name, variable }) => {
-                if (!(name in next)) {
-                    const type = (variable.type || "string").toLowerCase();
+                const type = (variable.type || "string").toLowerCase();
+                if (name in prev) {
+                    next[name] = prev[name];
+                } else {
                     next[name] = variable.default ?? (type === "boolean" ? false : "");
                 }
             });
